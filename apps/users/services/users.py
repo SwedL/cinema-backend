@@ -22,7 +22,7 @@ class BaseUserService:
         self,
         skip: int = 0,
         limit: int = 100,
-        join_: set[str, Any] = None,
+        join_: set[str | Any] = None,
         order_: dict | None = None,
     ): ...
 
@@ -56,7 +56,7 @@ class ORMUserService(BaseUserService, BaseOrmService):
         self,
         skip: int = 0,
         limit: int = 100,
-        join_: set[str, Any] = None,
+        join_: set[str | Any] = None,
         order_: dict | None = None,
     ) -> Iterable[User]:
         return await super(BaseUserService, self).get_all(

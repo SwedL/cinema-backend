@@ -2,14 +2,11 @@ import random
 import secrets
 import string
 
-from passlib.context import CryptContext
+from argon2 import PasswordHasher
 
 
 class PasswordHandler:
-    pwd_context = CryptContext(
-        schemes=["bcrypt"],
-        deprecated="auto",
-    )
+    pwd_context = PasswordHasher()
 
     @classmethod
     def hash(cls, password: str) -> str:
@@ -17,7 +14,7 @@ class PasswordHandler:
 
     @classmethod
     def verify(cls, hashed_password: str, password_to_verify: str) -> bool:
-        return cls.pwd_context.verify(password_to_verify, hashed_password)
+        return cls.pwd_context.verify(hashed_password, password_to_verify)
 
     @classmethod
     def generate_password(cls, length=8):

@@ -55,7 +55,7 @@ class GetAllUsersSchema(BaseModel):
 
 
 class GenreSelectionSchema(BaseModel):
-    genre_ids: list[Annotated[int, Field(gt=0, default=1)]]
+    genre_ids: list[Annotated[int, Field(gt=0)]]
 
 
 class GenreSelectionCompleteSchema(BaseModel):

@@ -27,7 +27,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASS}
       POSTGRES_DB: ${DB_NAME}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     env_file:
       - .env
     networks:
@@ -37,13 +37,13 @@ services:
     image: postgres:latest
     container_name: db-test
     ports:
-      - "${DB_TEST_PORT}:${DB_TEST_PORT}"
+      - "${DB_TEST_PORT}:${DB_PORT}"
     environment:
       POSTGRES_USER: ${DB_TEST_USER}
       POSTGRES_PASSWORD: ${DB_TEST_PASS}
       POSTGRES_DB: ${DB_TEST_NAME}
     volumes:
-      - test_postgres_data:/var/lib/postgresql/test_data
+      - test_postgres_data:/var/lib/postgresql
     env_file:
       - .env
     networks:

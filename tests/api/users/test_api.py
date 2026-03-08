@@ -3,6 +3,7 @@ from httpx import AsyncClient
 
 from apps.users.services.users import BaseUserService
 from core.containers import get_container
+from core.security.password import PasswordHandler
 from tests.factories.genres import GenreFactory
 from tests.factories.user import UserFactory
 
@@ -19,7 +20,7 @@ class TestUserApi:
         payload = {
             "first_name": faker.first_name(),
             "last_name": faker.last_name(),
-            "password": faker.password(length=8, digits=True, upper_case=True),
+            "password": PasswordHandler.generate_password(),
             "email": faker.email(),
         }
 
@@ -40,7 +41,7 @@ class TestUserApi:
         payload = {
             "first_name": faker.first_name(),
             "last_name": faker.last_name(),
-            "password": faker.password(length=8, digits=True, upper_case=True),
+            "password": PasswordHandler.generate_password(),
             "email": user.email,
         }
         response = await client.post(
@@ -77,7 +78,10 @@ class TestUserApi:
         self, client: AsyncClient, faker
     ):
         user = await UserFactory().create()
-        payload = {"email": user.email, "password": faker.password()}
+        payload = {
+            "email": user.email,
+            "password": PasswordHandler.generate_password(),
+        }
         response = await client.post(self.get_list_url("login"), json=payload)
         assert response.status_code == 401
 

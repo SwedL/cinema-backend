@@ -15,8 +15,8 @@ class ServerException(Exception):
     гибкого логирования и сбора метрик в будущем.
     """
 
-    code: status.HTTP_400_BAD_REQUEST = status.HTTP_400_BAD_REQUEST
-    error_code: status.HTTP_400_BAD_REQUEST = status.HTTP_400_BAD_REQUEST
+    code: int = status.HTTP_400_BAD_REQUEST
+    error_code: int = status.HTTP_400_BAD_REQUEST
 
     @property
     def message(self):
@@ -25,33 +25,29 @@ class ServerException(Exception):
 
 @dataclass
 class NotFoundException(ServerException):
-    code: status.HTTP_404_NOT_FOUND = status.HTTP_404_NOT_FOUND
-    error_code: status.HTTP_404_NOT_FOUND = status.HTTP_404_NOT_FOUND
+    code: int = status.HTTP_404_NOT_FOUND
+    error_code: int = status.HTTP_404_NOT_FOUND
 
 
 @dataclass
 class ForbiddenException(ServerException):
-    code: status.HTTP_403_FORBIDDEN = status.HTTP_403_FORBIDDEN
-    error_code: status.HTTP_403_FORBIDDEN = status.HTTP_403_FORBIDDEN
+    code: int = status.HTTP_403_FORBIDDEN
+    error_code: int = status.HTTP_403_FORBIDDEN
 
 
 @dataclass
 class UnauthorizedException(ServerException):
-    code: status.HTTP_401_UNAUTHORIZED = status.HTTP_401_UNAUTHORIZED
-    error_code: status.HTTP_401_UNAUTHORIZED = status.HTTP_401_UNAUTHORIZED
+    code: int = status.HTTP_401_UNAUTHORIZED
+    error_code: int = status.HTTP_401_UNAUTHORIZED
 
 
 @dataclass
 class InstanceAlreadyExistException(ServerException):
-    code: status.HTTP_409_CONFLICT = status.HTTP_409_CONFLICT
-    error_code: status.HTTP_409_CONFLICT = status.HTTP_409_CONFLICT
+    code: int = status.HTTP_409_CONFLICT
+    error_code: int = status.HTTP_409_CONFLICT
 
 
 @dataclass
 class FieldValidationException(ServerException):
-    code: status.HTTP_422_UNPROCESSABLE_ENTITY = (
-        status.HTTP_422_UNPROCESSABLE_ENTITY
-    )
-    error_code: status.HTTP_422_UNPROCESSABLE_ENTITY = (
-        status.HTTP_422_UNPROCESSABLE_ENTITY
-    )
+    code: int = status.HTTP_422_UNPROCESSABLE_ENTITY
+    error_code: int = status.HTTP_422_UNPROCESSABLE_ENTITY

@@ -34,7 +34,7 @@ class TestTicketAPI:
             answer = e.args[0].split("\n")[0].split(": ")[1]
             assert (
                 answer
-                == 'повторяющееся значение ключа нарушает ограничение уникальности "tickets_order_id_key"'  # noqa: E501
+                == 'duplicate key value violates unique constraint "tickets_order_id_key"'  # noqa: E501
             )
 
         all_tickets = await ticket_service.get_all()

@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 
+from argon2.exceptions import VerifyMismatchError
 from apps.users.exceptions.auth import CredentialsDataIsNotCorrect
 from apps.users.exceptions.users import UserEmailNotFoundException
 from apps.users.models.users import User
@@ -34,10 +35,12 @@ class JwtBasedAuthUserUseCase(BaseAuthUserUseCase):
         )
         if not user:
             raise UserEmailNotFoundException()
-        if not PasswordHandler.verify(
-            hashed_password=user.password,
-            password_to_verify=credentials_data["password"],
-        ):
+        try:
+            PasswordHandler.verify(
+                hashed_password=user.password,
+                password_to_verify=credentials_data["password"],
+            )
+        except VerifyMismatchError:
             raise CredentialsDataIsNotCorrect()
         return user
 
